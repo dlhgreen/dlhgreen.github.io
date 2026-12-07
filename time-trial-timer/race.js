@@ -543,12 +543,24 @@ function renderFinishList() {
         });
     });
 
-    activeRunners.sort((a, b) => {
-        const aOrder = a.group.startOrder ?? a.group.startedAt;
-        const bOrder = b.group.startOrder ?? b.group.startedAt;
-
-        return aOrder - bOrder;
-    });
+    // Sort active runners by first name, then last name.
+	activeRunners.sort((a, b) => {
+	    const firstNameOrder = a.runner.firstName.localeCompare(
+	        b.runner.firstName,
+	        undefined,
+	        { sensitivity: "base" }
+	    );
+	
+	    if (firstNameOrder !== 0) {
+	        return firstNameOrder;
+	    }
+	
+	    return a.runner.lastName.localeCompare(
+	        b.runner.lastName,
+	        undefined,
+	        { sensitivity: "base" }
+	    );
+	});
 
     finishedRunners.sort((a, b) => {
         const aOrder = a.runner.finishOrder ??

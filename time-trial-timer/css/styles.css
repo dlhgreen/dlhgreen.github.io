@@ -973,18 +973,23 @@ button:disabled {
     }
 }
 
-/* Three runner cards per row on phones only */
+/* Four runner cards per row on phones only */
 
 @media (max-width: 600px) {
-    .combined-runner-list {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 8px;
-    }
 
+    /* Give the iPhone header a little more room above it */
     .app-header {
+        padding-top: calc(13px + env(safe-area-inset-top));
+        min-height: calc(56px + env(safe-area-inset-top));
+
         gap: 7px;
         padding-left: 9px;
         padding-right: 9px;
+    }
+
+    .combined-runner-list {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
     }
 
     .brand-name {
