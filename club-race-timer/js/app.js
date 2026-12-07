@@ -1,115 +1,129 @@
+
 /*
  * Club Race Timer — application entry point
  *
- * This file currently contains only the small amount of behaviour needed
- * by the first development milestone: switching between light and dark
- * themes.
- *
- * Later, this file will coordinate the import, timing, storage and results
- * modules. Those features will live in their own files rather than making
- * this one difficult to navigate.
+ * Handles:
+ * - Light, dark and system themes
+ * - Stage navigation
+ * - Settings menu
  */
 
 "use strict";
 
+
+// --------------------------------------------------
+// Theme management
+// --------------------------------------------------
+
+const THEME_STORAGE_KEY = "clubRaceTimerTheme";
+
 /**
- * Apply a colour theme to the whole page.
+ * Apply a theme to the whole page.
  *
- * The CSS file contains the actual colours. This function simply sets
- * a data attribute on the root HTML element so CSS can select the theme.
- *
- * @param {"light" | "dark"} themeName - Theme to display.
+ * @param {"light" | "dark"} themeName
  */
 function applyTheme(themeName) {
     document.documentElement.dataset.theme = themeName;
-
-    // Update the button text so it describes the action the button will take.
-    const themeLabel = document.getElementById("theme-toggle-label");
-    const themeIcon = document.getElementById("theme-toggle-icon");
-
-    if (themeName === "dark") {
-        themeLabel.textContent = "Light mode";
-        themeIcon.textContent = "☀";
-    } else {
-        themeLabel.textContent = "Dark mode";
-        themeIcon.textContent = "☾";
-    }
 }
 
 /**
- * Set up the theme toggle button.
- *
- * For this first version, the theme choice is kept in localStorage.
- * This is a small browser setting, not race data. Race data will use
- * IndexedDB in a later milestone.
+ * Set up the theme selector.
  */
-function initialiseThemeToggle() {
-    const themeButton = document.getElementById("theme-toggle");
+function initialiseTheme() {
+    const themeSelect = document.getElementById("theme-select");
 
-    // Restore the user's previous choice, or use light mode by default.
-    const savedTheme = localStorage.getItem("clubRaceTimerTheme");
-    const startingTheme = savedTheme === "dark" ? "dark" : "light";
+    if (!themeSelect) return;
 
-    applyTheme(startingTheme);
+    // Detect the device's preferred appearance.
+    const systemPreference = window.matchMedia(
+        "(prefers-color-scheme: dark)"
+    );
 
-    themeButton.addEventListener("click", () => {
-        const currentTheme = document.documentElement.dataset.theme;
-        const nextTheme = currentTheme === "dark" ? "light" : "dark";
+    // Restore the previous choice, or default to System.
+    const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+    const validThemes = ["system", "light", "dark"];
 
-        applyTheme(nextTheme);
-        localStorage.setItem("clubRaceTimerTheme", nextTheme);
+    const startingChoice = validThemes.includes(savedTheme)
+        ? savedTheme
+        : "system";
+
+    themeSelect.value = startingChoice;
+
+    /**
+     * Apply either the selected theme or the device preference.
+     */
+    function updateTheme() {
+        const choice = themeSelect.value;
+
+        if (choice === "system") {
+            applyTheme(systemPreference.matches ? "dark" : "light");
+        } else {
+            applyTheme(choice);
+        }
+    }
+
+    // Apply the initial theme.
+    updateTheme();
+
+    // Save and apply any manual selection.
+    themeSelect.addEventListener("change", () => {
+        localStorage.setItem(THEME_STORAGE_KEY, themeSelect.value);
+        updateTheme();
+    });
+
+    // Follow changes to the device appearance when System is selected.
+    systemPreference.addEventListener("change", () => {
+        if (themeSelect.value === "system") {
+            updateTheme();
+        }
     });
 }
-
-/**
- * Start the application once the page has loaded.
- */
-function initialiseApp() {
-    initialiseThemeToggle();
-}
-
-// Wait until the HTML has been read before looking for its buttons.
-document.addEventListener("DOMContentLoaded", initialiseApp);
 
 
 // --------------------------------------------------
 // Stage navigation: Import, Timing and Export
 // --------------------------------------------------
 
-const stageTabs = document.querySelectorAll(".stage-tab");
+function initialiseStageNavigation() {
+    const stageTabs = document.querySelectorAll(".stage-tab");
 
-const stagePanels = {
-  import: document.getElementById("import-panel"),
-  timing: document.getElementById("timing-panel"),
-  export: document.getElementById("export-panel")
-};
+    const stagePanels = {
+        import: document.getElementById("import-panel"),
+        timing: document.getElementById("timing-panel"),
+        export: document.getElementById("export-panel")
+    };
 
-stageTabs.forEach(tab => {
-  tab.addEventListener("click", () => {
-    const selectedStage = tab.dataset.tab;
+    stageTabs.forEach(tab => {
+        tab.addEventListener("click", () => {
+            const selectedStage = tab.dataset.tab;
 
-    // Show the selected page and hide the others.
-    Object.entries(stagePanels).forEach(([stage, panel]) => {
-      panel.hidden = stage !== selectedStage;
+            // Show the selected page and hide the others.
+            Object.entries(stagePanels).forEach(([stage, panel]) => {
+                if (panel) {
+                    panel.hidden = stage !== selectedStage;
+                }
+            });
+
+            // Update the selected navigation button.
+            stageTabs.forEach(button => {
+                button.classList.toggle("active", button === tab);
+            });
+        });
     });
-
-    // Update the selected navigation button.
-    stageTabs.forEach(button => {
-      button.classList.toggle("active", button === tab);
-    });
-  });
-});
+}
 
 
+// --------------------------------------------------
+// Settings menu
+// --------------------------------------------------
 
-/*
- * Open and close the settings menu.
- */
-const menuToggle = document.getElementById("menu-toggle");
-const settingsMenu = document.getElementById("settings-menu");
-const themeToggle = document.getElementById("theme-toggle");
+function initialiseSettingsMenu() {
+    const menuToggle = document.getElementById("menu-toggle");
+    const settingsMenu = document.getElementById("settings-menu");
 
-if (menuToggle && settingsMenu) {
+    if (!menuToggle || !settingsMenu) return;
+
+    // Open and close the menu with the hamburger button.
     menuToggle.addEventListener("click", () => {
         const isOpening = settingsMenu.hidden;
 
@@ -136,3 +150,16 @@ if (menuToggle && settingsMenu) {
         }
     });
 }
+
+
+// --------------------------------------------------
+// Start the application
+// --------------------------------------------------
+
+function initialiseApp() {
+    initialiseTheme();
+    initialiseStageNavigation();
+    initialiseSettingsMenu();
+}
+
+document.addEventListener("DOMContentLoaded", initialiseApp);

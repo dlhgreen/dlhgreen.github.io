@@ -1,0 +1,1140 @@
+/*
+ * Club Race Timer — visual foundation
+ *
+ * The colours are defined as CSS variables so the light and dark themes
+ * can share the same layout. To adjust the appearance, start here.
+ */
+
+/* ---------- Theme colours ---------- */
+
+:root {
+    color-scheme: light;
+
+    --page-background: #fff5e4;
+    --surface: #ffffff;
+    --surface-soft: #f7f8fb;
+    --text-primary: #23333f;
+    --text-muted: #667085;
+    --border: #e2e7ef;
+    --accent: #ff4520;
+    --accent-soft: #b1cbe2;
+    --success: #16845b;
+    --success-soft: #e7f6ef;
+    --shadow: 0 8px 28px rgba(25, 39, 62, 0.06);
+
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --page-background: #23333f;
+    --surface: #1b2533;
+    --surface-soft: #222e3e;
+    --text-primary: #f1f5fa;
+    --text-muted: #a4afbf;
+    --border: #344153;
+    --accent: #ff4520;
+    --accent-soft: #b1cbe2;
+    --success: #65d6a6;
+    --success-soft: #203d35;
+    --shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
+}
+
+/* ---------- Basic reset and page layout ---------- */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+    background: var(--page-background);
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    background: var(--page-background);
+    color: var(--text-primary);
+    transition: background-color 160ms ease, color 160ms ease;
+}
+
+button {
+    font: inherit;
+}
+
+.app-shell {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 16px 20px 20px;
+}
+
+/* ---------- Header ---------- */
+
+.app-header,
+.brand,
+.panel-heading,
+.app-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.app-header {
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.brand {
+    justify-content: flex-start;
+    gap: 12px;
+}
+
+.brand-mark {
+    display: grid;
+    width: 46px;
+    height: 46px;
+    place-items: center;
+    border-radius: 14px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 25px;
+}
+
+.eyebrow {
+    margin: 0 0 5px;
+    color: var(--text-muted);
+    font-size: 0.68rem;
+    font-weight: 750;
+    letter-spacing: 0.12em;
+}
+
+h1,
+h2,
+p {
+    margin-top: 0;
+}
+
+h1 {
+    margin-bottom: 0;
+    font-size: 1.22rem;
+    letter-spacing: -0.025em;
+}
+
+h2 {
+    margin-bottom: 0;
+    font-size: 1.25rem;
+    letter-spacing: -0.025em;
+}
+
+.button {
+    min-height: 44px;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 650;
+}
+
+.button-secondary {
+    background: var(--surface);
+    color: var(--text-primary);
+}
+
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* ---------- Welcome panel ---------- */
+
+.welcome-panel {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 18px;
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+.welcome-copy {
+    max-width: 590px;
+}
+
+.welcome-copy h2 {
+    margin-bottom: 8px;
+    font-size: clamp(1.55rem, 4vw, 2.1rem);
+}
+
+.welcome-copy p:last-child {
+    margin-bottom: 0;
+    line-height: 1.55;
+}
+
+.muted {
+    color: var(--text-muted);
+}
+
+.small {
+    font-size: 0.86rem;
+}
+
+.status-pill {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 11px;
+    border-radius: 999px;
+    background: var(--success-soft);
+    color: var(--success);
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--success);
+}
+
+/* ---------- Main content panels ---------- */
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.panel {
+    min-width: 0;
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+.panel-heading {
+    margin-bottom: 16px;
+}
+
+.panel-heading h2 {
+    font-size: 1.12rem;
+}
+
+.panel-icon {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    border-radius: 12px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 1.25rem;
+}
+
+.import-panel > p {
+    min-height: 52px;
+    line-height: 1.5;
+}
+
+.placeholder-dropzone {
+    display: flex;
+    min-height: 150px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 18px;
+    border: 1.5px dashed var(--border);
+    border-radius: 14px;
+    background: var(--surface-soft);
+    text-align: center;
+}
+
+.dropzone-icon {
+    color: var(--accent);
+    font-size: 1.7rem;
+}
+
+.clock-card {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+}
+
+.clock-card .clock-value {
+    font-size: 1.1rem;
+    font-weight: 650;
+}
+
+.clock-card > span:first-child {
+    font-size: 0.7rem;
+}
+
+.clock-value {
+    font-size: clamp(2rem, 6vw, 2.7rem);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.025em;
+}
+
+/* ---------- Product principles ---------- */
+
+.principles-panel {
+    margin-top: 18px;
+}
+
+.principles-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.principle {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+}
+
+.principle > span {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    flex: 0 0 auto;
+    place-items: center;
+    border-radius: 10px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 1.2rem;
+}
+
+.principle strong {
+    display: block;
+    margin: 2px 0 5px;
+    font-size: 0.92rem;
+}
+
+.principle p {
+    margin-bottom: 0;
+    line-height: 1.4;
+}
+
+/* ---------- Footer ---------- */
+
+.app-footer {
+    gap: 12px;
+    margin-top: 22px;
+    color: var(--text-muted);
+    font-size: 0.76rem;
+}
+
+/* ---------- Responsive layout ---------- */
+
+/*
+ * The iPad mini can be used in portrait or landscape.
+ * At narrower widths, stack the panels and principle items.
+ */
+@media (max-width: 700px) {
+    .app-shell {
+    width: 100%;
+    max-width: none;
+    padding: 12px;
+	}
+
+    .app-header {
+        margin-bottom: 18px;
+    }
+
+    .welcome-panel {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .principles-list {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .panel {
+        padding: 19px;
+    }
+}
+
+@media (max-width: 390px) {
+    .brand-mark {
+        width: 40px;
+        height: 40px;
+    }
+
+    h1 {
+        font-size: 1.05rem;
+    }
+
+    .theme-toggle {
+        padding: 9px 10px;
+    }
+
+    #theme-toggle-label {
+        display: none;
+    }
+}
+
+/* Respect the user's reduced-motion accessibility setting. */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* --------------------------------------------------
+   Group and runner cards
+   -------------------------------------------------- */
+
+/* Group cards: consistent bordered rectangles. */
+#group-controls {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+/* Group cards: 2x2 layout */
+.group-control-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+        "countdown heading"
+        "start runners";
+    gap: 12px;
+    align-items: start;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    min-width: 0;
+}
+
+/* Top-left: countdown */
+.group-countdown {
+    grid-area: countdown;
+    font-size: 1.7rem;
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+/* Top-right: group name */
+.group-heading-area {
+    grid-area: heading;
+    text-align: right;
+}
+
+.group-name {
+    margin: 0;
+    font-size: 0.85rem;
+    font-weight: 750;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+/* Bottom-left: compact start button */
+.group-control-card > .button {
+    grid-area: start;
+    width: fit-content;
+    padding: 5px 10px;
+    font-size: 0.8rem;
+    align-self: start;
+}
+
+/* Bottom-right: runner names */
+.group-runner-names {
+    grid-area: runners;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-left: 10px;
+    min-height: 4.5em;
+}
+
+.group-runner-name {
+    font-size: 0.8rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+/* Status text */
+.group-status {
+    grid-column: 1 / -1;
+    color: var(--text-muted);
+    font-size: 0.7rem;
+}
+
+.group-control-card.group-started .group-timing-area {
+    opacity: 0.7;
+}
+
+/* Runner cards: three columns, with prominent personal timers. */
+.combined-runner-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+}
+
+.runner-row {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    min-width: 0;
+    min-height: 135px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    box-shadow: none;
+}
+
+.runner-name {
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+.runner-finish-time {
+    font-size: 1.35rem;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.runner-row button {
+    width: 100%;
+    min-height: 40px;
+}
+
+.runner-row.runner-finished {
+    background: var(--surface-soft);
+    border-color: var(--success);
+}
+
+
+
+/* --------------------------------------------------
+   Three-stage navigation
+   -------------------------------------------------- */
+
+.stage-navigation {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  position: sticky;
+  bottom: 0;
+  z-index: 20;
+  padding: 10px;
+  background: var(--panel-background, #fff5e4);
+  border-top: 1px solid var(--border, #d9dfe5);
+}
+
+.stage-tab {
+  border: none;
+  border-radius: 10px;
+  padding: 12px 8px;
+  background: transparent;
+  color: var(--text-color, #23333f);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.stage-tab.active {
+  background: #b1cbe2;
+  color: #23333f;
+}
+
+/* Keep hidden pages hidden even if other styles use display. */
+.tab-panel[hidden] {
+  display: none;
+}
+
+
+/* --------------------------------------------------
+   Timing page layout
+   -------------------------------------------------- */
+
+/* Keep the clock and reset control visible while scrolling. */
+.timing-sticky-header {
+    position: static;
+    padding: 0;
+    background: transparent;
+}
+
+.timing-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.timing-header h2 {
+  margin: 0;
+}
+
+.timing-section {
+  margin-top: 18px;
+}
+
+.timing-section h3 {
+  margin-bottom: 12px;
+}
+
+/* Group cards: four across on wide screens. */
+#group-controls {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.group-control-card {
+  min-width: 0;
+  margin-bottom: 0;
+  padding: 12px;
+  border-radius: 14px;
+}
+
+
+/* Runner cards: the whole card is the finish button. */
+
+.combined-runner-list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+}
+
+.runner-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    min-width: 0;
+    min-height: 125px;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--text-primary);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.runner-card.runner-running {
+    border-left: 3px solid #6b9fc5;
+}
+
+.runner-card .runner-name {
+    font-size: 0.95rem;
+    font-weight: 650;
+}
+
+.runner-card .runner-finish-time {
+    font-size: 1.45rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.runner-status {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    font-weight: 650;
+}
+
+.runner-card.runner-finished {
+    border-color: var(--success);
+    background: var(--success-soft);
+    cursor: default;
+}
+
+.runner-card.runner-finished .runner-status {
+    color: var(--success);
+}
+
+/* Subtle feedback when tapping a running card. */
+.runner-card.runner-running:active {
+    background: var(--accent-soft);
+}
+
+.runner-card:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* --------------------------------------------------
+   Runalyze-inspired status styling
+   -------------------------------------------------- */
+
+/* Waiting: quiet, neutral appearance. */
+.group-control-card.group-waiting {
+    border-left: 3px solid var(--border);
+}
+
+/* Due: subtle orange indication. */
+.group-control-card.group-due {
+    border-left: 3px solid var(--accent);
+    background: var(--surface);
+}
+
+.group-due .group-status {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+/* Started: blue indication. */
+.group-control-card.group-started {
+    border-left: 3px solid #6b9fc5;
+}
+
+.group-started .group-status {
+    color: #6b9fc5;
+    font-weight: 650;
+}
+
+/* Finished runners: green indication. */
+.runner-row.runner-finished {
+    border-color: var(--success);
+    background: var(--success-soft);
+}
+
+
+
+/* =========================================
+   Fixed app layout
+   Header and navigation stay in place.
+   Only the main content area scrolls.
+   ========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    overflow: hidden;
+}
+
+.app-shell {
+    width: 100%;
+    max-width: none;
+    height: 100vh;
+    height: 100dvh;
+    margin: 0;
+    padding: 0;
+
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    overflow: hidden;
+}
+
+/* Top bar */
+
+.app-header {
+    position: relative;
+    z-index: 20;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 10px 16px;
+    padding-top: calc(10px + env(safe-area-inset-top));
+
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+/* Menu button */
+
+.menu-button {
+    flex: 0 0 auto;
+    width: 40px;
+    height: 40px;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--surface-soft);
+    color: var(--text-primary);
+
+    font-size: 1.35rem;
+    cursor: pointer;
+}
+
+/* Brand sits immediately beside the menu button. */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+.brand-mark {
+    flex: 0 0 auto;
+    font-size: 1.7rem;
+}
+
+.brand-name {
+    min-width: 0;
+}
+
+.brand-name .eyebrow {
+    margin: 0 0 2px;
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+}
+
+.brand-name h1 {
+    margin: 0;
+    font-size: 1rem;
+    white-space: nowrap;
+}
+
+/* Compact master clock in the header. */
+
+.app-header .clock-card {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+
+    padding: 5px 10px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--surface-soft);
+}
+
+.app-header .clock-value {
+    font-size: 1.15rem;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Keep the reset button compact in the header. */
+
+.app-header #stop-reset {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: 8px 11px;
+    font-size: 0.8rem;
+}
+
+/* Settings menu */
+
+
+.settings-menu {
+    position: fixed;
+    z-index: 30;
+    top: calc(64px + env(safe-area-inset-top));
+    left: 12px;
+
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+
+.settings-menu[hidden] {
+    display: none;
+}
+
+/* Main content is the only scrolling region. */
+
+.app-main {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    padding: 16px;
+    padding-bottom: 24px;
+}
+
+/* Bottom navigation */
+
+.stage-navigation {
+    position: relative;
+    z-index: 20;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+
+    padding: 8px 12px;
+    padding-bottom: calc(8px + env(safe-area-inset-bottom));
+
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+}
+
+.stage-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+
+    min-height: 52px;
+    padding: 5px;
+
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--text-muted);
+
+    font: inherit;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.stage-tab svg {
+    width: 22px;
+    height: 22px;
+}
+
+.stage-tab.active {
+    background: var(--accent-soft);
+    color: var(--text-primary);
+}
+
+/* Smaller screens: preserve the clock and reset button,
+   but hide the longer brand wording if space is tight. */
+
+@media (max-width: 600px) {
+    .app-header {
+        gap: 7px;
+        padding-left: 9px;
+        padding-right: 9px;
+    }
+
+    .brand-name {
+        display: none;
+    }
+
+    .app-header .clock-card {
+        padding: 4px 6px;
+    }
+
+    .app-header .clock-card .small {
+        font-size: 0.55rem;
+    }
+
+    .app-header .clock-value {
+        font-size: 1rem;
+    }
+
+    .app-header #stop-reset {
+        padding: 7px 8px;
+        font-size: 0.7rem;
+    }
+
+    .app-main {
+        padding: 12px;
+    }
+}
+
+/* Compact global header */
+.app-header {
+    gap: 8px;
+    padding: 5px 10px;
+    padding-top: calc(5px + env(safe-area-inset-top));
+}
+
+/* Compact master clock */
+.app-header .clock-card {
+    padding: 3px 6px;
+    border: none;
+    background: transparent;
+    gap: 0;
+}
+
+.app-header .clock-value {
+    font-size: 1.15rem;
+    line-height: 1.1;
+    font-weight: 750;
+}
+
+/* Slightly smaller menu and reset controls */
+.menu-button {
+    width: 34px;
+    height: 34px;
+}
+
+.app-header #stop-reset {
+    padding: 6px 9px;
+}
+
+/* Reduce space around the bottom navigation */
+.stage-navigation {
+    padding: 4px 10px;
+    padding-bottom: calc(4px + env(safe-area-inset-bottom));
+}
+
+.stage-tab {
+    min-height: 44px;
+    gap: 2px;
+}
+
+.stage-tab svg {
+    width: 19px;
+    height: 19px;
+}
+
+
+/* Import screen spacing */
+
+.import-panel,
+.import-preview-panel {
+    margin-bottom: 16px;
+}
+
+.import-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+}
+
+.import-controls label {
+    margin-bottom: 2px;
+}
+
+.import-controls textarea {
+    width: 100%;
+    display: block;
+}
+
+.import-controls button {
+    align-self: flex-start;
+}
+
+/* Separate race preview frame */
+
+.import-preview-panel {
+    min-height: 120px;
+}
+
+.import-preview-panel #confirm-import {
+    margin-top: 16px;
+}
+
+.import-preview-panel #import-preview:empty {
+    display: none;
+}
+
+
+.import-warning {
+    margin: 4px 0 8px;
+    padding: 8px 10px;
+    border-left: 3px solid var(--accent);
+    background: var(--surface-soft);
+    color: var(--text-primary);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.results-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+}
+
+.results-table th,
+.results-table td {
+    padding: 10px 8px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+}
+
+.results-table th {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    font-weight: 650;
+}
+
+.results-table td:nth-child(2),
+.results-table td:nth-child(3),
+.results-table th:nth-child(2),
+.results-table th:nth-child(3) {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.results-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+.settings-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 160px;
+}
+
+.settings-menu[hidden] {
+    display: none;
+}
+
+.settings-menu label {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    font-weight: 650;
+}
+
+.settings-menu select {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--surface-soft);
+    color: var(--text-primary);
+    font: inherit;
+}

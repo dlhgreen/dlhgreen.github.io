@@ -57,17 +57,16 @@
         </header>
 
         <!-- Settings menu -->
+
         <div class="settings-menu" id="settings-menu" hidden>
-            <button
-                class="button button-secondary theme-toggle"
-                id="theme-toggle"
-                type="button"
-                aria-label="Switch colour theme"
-            >
-                <span id="theme-toggle-icon" aria-hidden="true">☾</span>
-                <span id="theme-toggle-label">Dark mode</span>
-            </button>
+            <label for="theme-select">Appearance</label>
+            <select id="theme-select">
+                <option value="system">System</option>
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+            </select>
         </div>
+
 
         <!-- Main scrollable content -->
         <main class="app-main">
@@ -222,6 +221,17 @@
     <script src="js/import.js"></script>
     <script src="js/race.js"></script>
 	<script src="js/export.js"></script>
+
+    <script>
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                navigator.serviceWorker.register("./sw.js")
+                    .catch(error => {
+                        console.error("Service worker registration failed:", error);
+                    });
+            });
+        }
+    </script>
 
 </body>
 </html>

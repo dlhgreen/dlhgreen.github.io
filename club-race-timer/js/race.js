@@ -339,6 +339,7 @@ function renderFinishList() {
  * Record an individual runner's elapsed time
  * from their own group's actual start.
  */
+
 function recordRunnerFinish(group, runner) {
     if (group.startedAt === null || runner.finishTime !== null) {
         return;
@@ -346,9 +347,14 @@ function recordRunnerFinish(group, runner) {
 
     runner.finishTime = performance.now() - group.startedAt;
 
-    updateClocks();
+    // Immediately rebuild the finish list so the card changes to green.
     renderFinishList();
+
+    // Update clocks and check whether the race is complete.
+    updateClocks();
     checkRaceCompletion();
+
+    // Tell the export page that results have changed.
     document.dispatchEvent(new Event("race:updated"));
 }
 
@@ -357,6 +363,7 @@ function recordRunnerFinish(group, runner) {
  * Update the master clock, group countdowns
  * and individual runner timers.
  */
+
 function updateClocks() {
     if (masterStartTime === null) {
         return;
@@ -365,7 +372,7 @@ function updateClocks() {
     const now = performance.now();
     const raceElapsed = (now - masterStartTime) / 1000;
 
-    // Update the small master clock in the header.
+    // Update the master clock in the header.
     if (masterClock) {
         masterClock.textContent = formatLiveClock(
             now - masterStartTime
@@ -376,6 +383,13 @@ function updateClocks() {
 
         // Update countdowns for groups that haven't started.
         if (group.startedAt === null) {
+
+            // Some waiting groups don't currently have a visible card.
+            // Only update countdowns for groups that are on screen.
+            if (!group.card || !group.countdown) {
+                return;
+            }
+
             const remaining = group.offset - raceElapsed;
 
             if (remaining > 0) {
@@ -383,13 +397,13 @@ function updateClocks() {
                     formatCountdown(remaining);
 
                 group.card.classList.remove("group-due");
-				group.card.classList.add("group-waiting");
-           } else {
-			    group.countdown.textContent = "DUE";
-			
-			    group.card.classList.remove("group-waiting");
-			    group.card.classList.add("group-due");
-			}
+                group.card.classList.add("group-waiting");
+            } else {
+                group.countdown.textContent = "DUE";
+
+                group.card.classList.remove("group-waiting");
+                group.card.classList.add("group-due");
+            }
 
             return;
         }
@@ -409,6 +423,7 @@ function updateClocks() {
         });
     });
 }
+
 
 
 
