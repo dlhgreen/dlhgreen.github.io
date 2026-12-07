@@ -1,0 +1,227 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+
+    <!-- Keep the layout sized correctly on phones and iPads. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="theme-color" content="#f4f6fa">
+    <meta name="description" content="An offline-friendly race timing tool for running clubs.">
+
+    <title>Club Race Timer</title>
+
+    <!-- Main application stylesheet. -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <div class="app-shell">
+
+        <!-- Fixed application header -->
+        <header class="app-header">
+
+            <button
+                class="menu-button"
+                id="menu-toggle"
+                type="button"
+                aria-label="Open settings menu"
+                aria-expanded="false"
+            >
+                ☰
+            </button>
+
+            <div class="brand">
+                <div class="brand-mark" aria-hidden="true">⏱</div>
+                <div class="brand-name">
+                    <p class="eyebrow">RUNNING CLUB TOOL</p>
+                    <h1>Club Race Timer</h1>
+                </div>
+            </div>
+
+			<!-- Compact master race clock -->
+			<div class="clock-card">
+			    <strong class="clock-value">00:00.00</strong>
+			</div>
+			
+            <!-- Stop and reset -->
+            <button
+                class="button button-secondary"
+                id="stop-reset"
+                type="button"
+            >
+                Stop &amp; Reset
+            </button>
+
+        </header>
+
+        <!-- Settings menu -->
+        <div class="settings-menu" id="settings-menu" hidden>
+            <button
+                class="button button-secondary theme-toggle"
+                id="theme-toggle"
+                type="button"
+                aria-label="Switch colour theme"
+            >
+                <span id="theme-toggle-icon" aria-hidden="true">☾</span>
+                <span id="theme-toggle-label">Dark mode</span>
+            </button>
+        </div>
+
+        <!-- Main scrollable content -->
+        <main class="app-main">
+
+            <!-- Import stage -->
+            <section class="tab-panel" id="import-panel">
+                
+				<article class="panel import-panel">
+				    <h2>Load a race</h2>
+				
+				    <div class="import-controls">
+				        <label for="race-data">
+				            Paste your race table from Google Sheets
+				        </label>
+				
+				        <textarea
+				            id="race-data"
+				            rows="8"
+				            placeholder="First Name&#9;Last Name&#9;Predicted&#9;Attending&#9;Group&#9;Start Offset"
+				        ></textarea>
+				
+				        <button
+				            class="button button-primary"
+				            id="preview-import"
+				            type="button"
+				        >
+				            Preview race import
+				        </button>
+				
+				        <p
+				            id="import-message"
+				            class="muted small"
+				            aria-live="polite"
+				        ></p>
+				    </div>
+				</article>
+				
+				<!-- Separate preview panel -->
+				<article class="panel import-preview-panel">
+				    <h2>Race preview</h2>
+				
+				    <div id="import-preview"></div>
+				
+				    <button
+				        class="button button-primary"
+				        id="confirm-import"
+				        type="button"
+				        hidden
+				    >
+				        Confirm import
+				    </button>
+				</article>
+				
+            </section>
+
+            <!-- Timing stage -->
+            <section class="tab-panel" id="timing-panel" hidden>
+
+                <!-- Group start cards -->
+                <section class="timing-section">
+                    <h3>Group starts</h3>
+
+                    <div id="group-controls">
+                        <p class="muted small">
+                            Import and confirm a race to see its start groups here.
+                        </p>
+                    </div>
+                </section>
+
+                <!-- Runner finish cards -->
+                <section
+                    class="timing-section"
+                    id="finish-controls"
+                >
+                    <h3>Finish recording</h3>
+                    <p class="muted small">
+                        Runners will appear here when their groups have started.
+                    </p>
+                </section>
+
+            </section>
+
+
+			<!-- Export stage -->
+		
+<section class="tab-panel" id="export-panel" hidden>
+
+    <article class="panel">
+        <h2>Race results</h2>
+        <div id="results-table">
+            <p class="muted small">Finishers will appear here.</p>
+        </div>
+    </article>
+
+    <article class="panel">
+        <h2>Export race results</h2>
+        <p>Download the race results as a CSV file, ready to open in Excel or Google Sheets.</p>
+        <div id="export-summary" class="muted small">
+            Import a race to prepare its results.
+        </div>
+        <button class="button button-primary" id="export-results" type="button" disabled>
+            Export results CSV
+        </button>
+        <p id="export-message" class="muted small" aria-live="polite"></p>
+    </article>
+
+</section>
+
+
+        </main>
+
+        <!-- Fixed bottom navigation -->
+
+		<nav class="stage-navigation" aria-label="Race stages">
+		
+		    <button class="stage-tab active" data-tab="import" type="button">
+		        <svg viewBox="0 0 24 24" aria-hidden="true">
+		            <path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4"
+		                fill="none" stroke="currentColor" stroke-width="2"
+		                stroke-linecap="round" stroke-linejoin="round"/>
+		        </svg>
+		        <span>Import</span>
+		    </button>
+		
+		    <button class="stage-tab" data-tab="timing" type="button">
+		        <svg viewBox="0 0 24 24" aria-hidden="true">
+		            <circle cx="12" cy="13" r="8"
+		                fill="none" stroke="currentColor" stroke-width="2"/>
+		            <path d="M12 9v4l3 2M9 2h6"
+		                fill="none" stroke="currentColor" stroke-width="2"
+		                stroke-linecap="round" stroke-linejoin="round"/>
+		        </svg>
+		        <span>Timing</span>
+		    </button>
+		
+		    <button class="stage-tab" data-tab="export" type="button">
+		        <svg viewBox="0 0 24 24" aria-hidden="true">
+		            <path d="M12 15V3m-5 5 5-5 5 5M5 14v6h14v-6"
+		                fill="none" stroke="currentColor" stroke-width="2"
+		                stroke-linecap="round" stroke-linejoin="round"/>
+		        </svg>
+		        <span>Export</span>
+		    </button>
+		
+		</nav>
+		
+
+    </div>
+
+    <!-- Application behaviour is kept separate from the page structure. -->
+    <script src="js/app.js"></script>
+    <script src="js/import.js"></script>
+    <script src="js/race.js"></script>
+	<script src="js/export.js"></script>
+
+</body>
+</html>
