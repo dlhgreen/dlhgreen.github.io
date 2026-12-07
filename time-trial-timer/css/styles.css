@@ -15,9 +15,10 @@
 :root {
     color-scheme: light;
 
-    --page-background: #ffffff;
+    --page-background: #b1cbe2;
+    --panel-colour: #ffffff;
     --header-background: #b1cbe2;
-    --navigation-background: var(--page-background);
+    --navigation-background: var(--panel-colour);
     --surface: #fff5e4;
     --surface-soft: #f7f2e9;
 
@@ -50,9 +51,10 @@
 :root[data-theme="dark"] {
     color-scheme: dark;
 
-    --page-background: #111111;
+    --page-background: #000000;
+    --panel-colour: #111111;
     --header-background: #000000;
-    --navigation-background: var(--page-background);
+    --navigation-background: var(--panel-colour);
     --surface: #1b1b1b;
     --surface-soft: #262626;
 
@@ -133,6 +135,8 @@ button:disabled {
     margin: 0;
     padding: 0;
     overflow: hidden;
+
+    background: var(--page-background);
 }
 
 .app-main {
@@ -140,6 +144,7 @@ button:disabled {
     overflow-y: auto;
     overscroll-behavior: contain;
 
+    background: var(--panel-colour);
     padding: 8px 16px 20px;
 }
 
@@ -722,8 +727,7 @@ button:disabled {
    11. Runner finish cards
    ========================================= */
 
-/* Keep the first runner section aligned with the top
-   when no group cards remain. */
+/* Remove the top gap when Finished runners is the first section */
 
 #finish-controls > .runner-section:first-child {
     margin-top: 0;
@@ -892,17 +896,14 @@ button:disabled {
         padding: 8px 12px 16px;
     }
 
-    /* Three group cards per row on phones and tablets. */
+    /* Three group cards per row on smaller screens */
 
     #group-controls {
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 8px;
     }
 
-    /*
-     * Stack the contents of each group card.
-     * This keeps them readable in the narrower columns.
-     */
+    /* Stack the contents of each group card */
 
     .group-control-card {
         grid-template-columns: 1fr;
@@ -951,12 +952,7 @@ button:disabled {
         font-size: 0.65rem;
     }
 
-    /* Three runner cards per row on phones and tablets. */
-
-    .combined-runner-list {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 8px;
-    }
+    /* Compact runner cards on smaller screens */
 
     .runner-card {
         min-height: 100px;
@@ -977,7 +973,14 @@ button:disabled {
     }
 }
 
+/* Three runner cards per row on phones only */
+
 @media (max-width: 600px) {
+    .combined-runner-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+    }
+
     .app-header {
         gap: 7px;
         padding-left: 9px;
