@@ -1,0 +1,1013 @@
+
+/*
+ * Time Trial Timer
+ * Consolidated stylesheet
+ *
+ * Light theme: club home colours
+ * Dark theme: away kit colours
+ */
+
+
+/* =========================================
+   1. Theme colours
+   ========================================= */
+
+:root {
+    color-scheme: light;
+
+    --page-background: #ffffff;
+    --header-background: #b1cbe2;
+    --navigation-background: var(--page-background);
+    --surface: #fff5e4;
+    --surface-soft: #f7f2e9;
+
+    --text-primary: #23333f;
+    --text-muted: #64717a;
+
+    --border: #e2e7ef;
+    --accent: #ff4520;
+    --accent-soft: #b1cbe2;
+
+    --success: #16845b;
+    --success-soft: #e7f6ef;
+
+    --group-waiting: var(--text-muted);
+    --group-soon: #b1cbe2;
+    --group-soon-text: #23333f;
+
+    --shadow: 0 4px 16px rgba(35, 51, 63, 0.07);
+
+    --header-text: #23333f;
+    --menu-control-background: #ffffff;
+    --menu-control-text: #23333f;
+
+    --heading-weight: 550;
+    --card-heading-weight: 500;
+
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --page-background: #111111;
+    --header-background: #000000;
+    --navigation-background: var(--page-background);
+    --surface: #1b1b1b;
+    --surface-soft: #262626;
+
+    --text-primary: #fff5e4;
+    --text-muted: #b7b0a5;
+
+    --border: #383838;
+    --accent: #ff4520;
+    --accent-soft: #344957;
+
+    --success: #65d6a6;
+    --success-soft: #203d35;
+
+    --group-waiting: var(--text-muted);
+    --group-soon: #344957;
+    --group-soon-text: #fff5e4;
+
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+
+    --header-text: #fff5e4;
+    --menu-control-background: #1b1b1b;
+    --menu-control-text: #fff5e4;
+
+    --heading-weight: 500;
+    --card-heading-weight: 500;
+}
+
+
+/* =========================================
+   2. Basic reset and application layout
+   ========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+}
+
+html {
+    background: var(--page-background);
+}
+
+body {
+    overflow: hidden;
+    background: var(--page-background);
+    color: var(--text-primary);
+    transition: background-color 160ms ease, color 160ms ease;
+}
+
+button,
+textarea,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.app-shell {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+.app-main {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    padding: 8px 16px 20px;
+}
+
+.tab-panel[hidden] {
+    display: none;
+}
+
+
+/* =========================================
+   3. Global header
+   ========================================= */
+
+.app-header {
+    position: relative;
+    z-index: 20;
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    min-height: calc(48px + env(safe-area-inset-top));
+    padding: 5px 10px;
+    padding-top: calc(5px + env(safe-area-inset-top));
+
+    background: var(--header-background);
+    color: var(--header-text);
+    border-bottom: none;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+.brand-mark {
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
+
+    font-size: 1.7rem;
+    color: var(--accent);
+}
+
+.brand-logo {
+    display: block;
+    width: auto;
+    height: 32px;
+    max-width: 48px;
+    object-fit: contain;
+    flex: 0 0 auto;
+}
+
+.brand-name {
+    min-width: 0;
+}
+
+.brand-name .eyebrow {
+    margin: 0 0 2px;
+    color: var(--header-text);
+    font-size: 0.6rem;
+    font-weight: 750;
+    letter-spacing: 0.08em;
+}
+
+.brand-name h1,
+.app-header h1 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    white-space: nowrap;
+}
+
+.menu-button {
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
+
+    width: 36px;
+    height: 36px;
+    padding: 0;
+
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    color: var(--header-text);
+
+    font-size: 1.4rem;
+}
+
+.menu-button:focus-visible {
+    outline: 2px solid var(--header-text);
+    outline-offset: 2px;
+}
+
+.app-header .clock-card {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+
+    padding: 3px 6px;
+    border: none;
+    background: transparent;
+    color: var(--header-text);
+}
+
+.app-header .clock-value {
+    color: var(--header-text);
+    font-size: 1.15rem;
+    line-height: 1.1;
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+}
+
+.app-header #stop-reset {
+    flex: 0 0 auto;
+    padding: 6px 9px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   4. Buttons
+   ========================================= */
+
+.button {
+    min-height: 42px;
+    padding: 9px 14px;
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    font-weight: 650;
+}
+
+.button-primary {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: #ffffff;
+}
+
+.button-secondary {
+    background: var(--surface);
+    color: var(--text-primary);
+}
+
+.button:focus-visible,
+.stage-tab:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
+
+/* =========================================
+   5. Settings menu
+   ========================================= */
+
+.settings-menu {
+    position: fixed;
+    z-index: 30;
+    top: calc(48px + env(safe-area-inset-top));
+    left: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    width: min(270px, 100vw);
+    padding: 16px;
+
+    border: none;
+    border-radius: 0;
+
+    background: var(--header-background);
+    color: var(--header-text);
+    box-shadow: var(--shadow);
+}
+
+.settings-menu[hidden] {
+    display: none;
+}
+
+.menu-setting,
+.menu-reset-section {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 7px;
+}
+
+.settings-menu label {
+    color: var(--header-text);
+    font-size: 0.82rem;
+    font-weight: 500;
+}
+
+.settings-menu select,
+.menu-action {
+    width: 100%;
+    min-height: 36px;
+    padding: 6px 9px;
+
+    border: 1px solid var(--border);
+    border-radius: 4px;
+
+    background: var(--menu-control-background);
+    color: var(--menu-control-text);
+
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 400;
+}
+
+.menu-reset-section {
+    margin-top: 16px;
+    padding-top: 13px;
+    border-top: 1px solid var(--border);
+}
+
+.menu-action {
+    text-align: left;
+    cursor: pointer;
+}
+
+.menu-action:active {
+    background: var(--surface-soft);
+}
+
+
+/* =========================================
+   6. General page sections and typography
+   ========================================= */
+
+.page-section {
+    min-width: 0;
+    margin: 0 0 22px;
+}
+
+.page-section h2,
+.timing-section h2,
+.timing-section h3,
+.runner-section h2 {
+    margin: 0 0 1rem;
+
+    font-size: 1.2rem;
+    line-height: 1.25;
+    font-weight: var(--heading-weight);
+    letter-spacing: -0.025em;
+}
+
+.page-section > p {
+    line-height: 1.5;
+}
+
+.muted {
+    color: var(--text-muted);
+}
+
+.small {
+    font-size: 0.86rem;
+}
+
+.input-instruction {
+    margin: 0 0 0.5rem;
+    font-size: 0.95rem;
+    font-weight: 400;
+    color: var(--text-muted);
+}
+
+
+/* =========================================
+   7. Import controls
+   ========================================= */
+
+.import-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+}
+
+.import-controls label {
+    margin-bottom: 2px;
+    font-weight: 600;
+}
+
+.import-controls textarea {
+    display: block;
+    width: 100%;
+    min-height: 150px;
+    padding: 12px;
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--surface-soft);
+    color: var(--text-primary);
+
+    font: inherit;
+    resize: vertical;
+}
+
+.import-controls button {
+    align-self: flex-start;
+}
+
+#import-message,
+#export-message {
+    margin: 0;
+}
+
+.import-preview-section #confirm-import {
+    margin-top: 16px;
+}
+
+#import-preview:empty {
+    display: none;
+}
+
+.import-warning {
+    margin: 4px 0 8px;
+    padding: 8px 10px;
+
+    border-left: 3px solid var(--accent);
+    background: var(--surface-soft);
+    color: var(--text-primary);
+
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   8. Import preview and export tables
+   ========================================= */
+
+#import-preview table,
+.results-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+}
+
+#import-preview th,
+#import-preview td,
+.results-table th,
+.results-table td {
+    padding: 10px 8px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+}
+
+#import-preview th,
+.results-table th {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    font-weight: 650;
+}
+
+.results-table td:nth-child(2),
+.results-table td:nth-child(3),
+.results-table th:nth-child(2),
+.results-table th:nth-child(3) {
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* Import preview group sections */
+
+.import-group + .import-group {
+    margin-top: 1.25rem;
+}
+
+.import-group-heading {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.65rem;
+    margin-bottom: 0.4rem;
+}
+
+.import-group-heading h4 {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-primary);
+}
+
+.import-group-details {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Right-align predicted times in Import tables */
+
+.import-table th:last-child,
+.import-table td:last-child {
+    text-align: right;
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   9. Timing sections
+   ========================================= */
+
+.timing-section {
+    margin-top: 0;
+}
+
+#timing-panel {
+    padding-top: 0;
+}
+
+#timing-panel .timing-section:first-child {
+    margin-top: 0;
+}
+
+/* Space between Group starts and runner sections */
+
+.runner-section {
+    margin-top: 24px;
+}
+
+
+/* =========================================
+   10. Group start cards
+   ========================================= */
+
+#group-controls {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.group-control-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+        "countdown heading"
+        "start runners";
+
+    align-items: start;
+    gap: 12px;
+
+    min-width: 0;
+    padding: 12px;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+}
+
+.group-countdown {
+    grid-area: countdown;
+
+    font-size: 1.7rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.group-heading-area {
+    grid-area: heading;
+    text-align: right;
+}
+
+.group-name {
+    margin: 0;
+
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.group-control-card > .button {
+    grid-area: start;
+    align-self: start;
+
+    width: fit-content;
+    padding: 5px 10px;
+    font-size: 0.8rem;
+}
+
+.group-runner-names {
+    grid-area: runners;
+
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    min-height: 4.5em;
+    padding-left: 10px;
+}
+
+.group-runner-name {
+    font-size: 0.8rem;
+    line-height: 1.4;
+    font-weight: 400;
+    overflow-wrap: anywhere;
+}
+
+.group-status {
+    grid-column: 1 / -1;
+    color: var(--text-muted);
+    font-size: 0.7rem;
+    font-weight: 400;
+}
+
+/* Waiting, soon and due states */
+
+.group-control-card.group-waiting {
+    border-left: 3px solid var(--group-waiting);
+}
+
+.group-control-card.group-soon {
+    border-left: 3px solid var(--group-soon);
+}
+
+.group-control-card.group-due {
+    border-left: 3px solid var(--accent);
+}
+
+.group-control-card.group-started {
+    border-left: 3px solid var(--accent-soft);
+}
+
+.group-due .group-status {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.group-started .group-status {
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.group-control-card.group-started .group-timing-area {
+    opacity: 0.7;
+}
+
+/* Start buttons use the same colours as their card highlights */
+
+.group-waiting > .button {
+    background: var(--group-waiting);
+    border-color: var(--group-waiting);
+    color: var(--page-background);
+}
+
+.group-soon > .button {
+    background: var(--group-soon);
+    border-color: var(--group-soon);
+    color: var(--group-soon-text);
+}
+
+.group-due > .button {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+}
+
+/* Add space below group cards only while they exist */
+
+#group-controls:has(button) {
+    margin-bottom: 24px;
+}
+
+
+/* =========================================
+   11. Runner finish cards
+   ========================================= */
+
+/* Keep the first runner section aligned with the top
+   when no group cards remain. */
+
+#finish-controls > .runner-section:first-child {
+    margin-top: 0;
+}
+
+.combined-runner-list {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.runner-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 7px;
+
+    min-width: 0;
+    min-height: 108px;
+    padding: 10px;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--text-primary);
+
+    font: inherit;
+    text-align: center;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Active runner cards */
+
+.runner-card.runner-running {
+    border-left: 3px solid var(--accent-soft);
+}
+
+.runner-card .runner-finish-time {
+    font-size: 0.95rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.runner-card .runner-name {
+    width: 100%;
+
+    font-size: 1.2rem;
+    font-weight: 500;
+    line-height: 1.2;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.runner-status {
+    color: var(--text-muted);
+    font-size: 0.7rem;
+    font-weight: 400;
+}
+
+/* Finished runner cards */
+
+.runner-card.runner-finished {
+    border-color: var(--success);
+    background: var(--success-soft);
+    cursor: default;
+}
+
+.runner-card.runner-finished .runner-status {
+    color: var(--success);
+}
+
+.runner-card.runner-running:active {
+    background: var(--accent-soft);
+}
+
+.runner-card:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
+
+/* =========================================
+   12. Bottom navigation
+   ========================================= */
+
+.stage-navigation {
+    position: relative;
+    z-index: 20;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+
+    padding: 4px 10px;
+    padding-bottom: calc(4px + env(safe-area-inset-bottom));
+
+    background: var(--navigation-background);
+    border-top: 1px solid var(--border);
+}
+
+.stage-tab {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+
+    min-height: 54px;
+    padding: 5px 5px 9px;
+
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--text-muted);
+
+    font: inherit;
+    font-size: 0.75rem;
+    font-weight: 400;
+}
+
+.stage-tab svg {
+    width: 19px;
+    height: 19px;
+}
+
+.stage-tab.active {
+    background: transparent;
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+.stage-tab.active svg {
+    color: var(--accent);
+}
+
+/* Short underline beneath the selected tab */
+
+.stage-tab.active::after {
+    content: "";
+    position: absolute;
+    bottom: 2px;
+    left: 50%;
+
+    width: 42px;
+    height: 4px;
+
+    border-radius: 4px;
+    background: var(--accent-soft);
+
+    transform: translateX(-50%);
+}
+
+
+/* =========================================
+   13. Responsive layout
+   ========================================= */
+
+@media (max-width: 700px) {
+    .app-main {
+        padding: 8px 12px 16px;
+    }
+
+    /* Three group cards per row on phones and tablets. */
+
+    #group-controls {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    /*
+     * Stack the contents of each group card.
+     * This keeps them readable in the narrower columns.
+     */
+
+    .group-control-card {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        grid-template-areas:
+            "heading"
+            "countdown"
+            "start"
+            "runners"
+            "status";
+
+        gap: 6px;
+        padding: 8px;
+    }
+
+    .group-heading-area {
+        text-align: left;
+    }
+
+    .group-name {
+        font-size: 0.75rem;
+    }
+
+    .group-countdown {
+        font-size: 1.15rem;
+    }
+
+    .group-control-card > .button {
+        width: 100%;
+        padding: 5px 4px;
+        font-size: 0.7rem;
+    }
+
+    .group-runner-names {
+        min-height: 0;
+        gap: 3px;
+        padding-left: 0;
+    }
+
+    .group-runner-name {
+        font-size: 0.7rem;
+        line-height: 1.25;
+    }
+
+    .group-status {
+        font-size: 0.65rem;
+    }
+
+    /* Three runner cards per row on phones and tablets. */
+
+    .combined-runner-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .runner-card {
+        min-height: 100px;
+        padding: 8px;
+        gap: 6px;
+    }
+
+    .runner-card .runner-finish-time {
+        font-size: 0.85rem;
+    }
+
+    .runner-card .runner-name {
+        font-size: 1.1rem;
+    }
+
+    .runner-status {
+        font-size: 0.65rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .app-header {
+        gap: 7px;
+        padding-left: 9px;
+        padding-right: 9px;
+    }
+
+    .brand-name {
+        display: none;
+    }
+
+    .app-header .clock-value {
+        font-size: 1rem;
+    }
+
+    .app-header #stop-reset {
+        padding: 7px 8px;
+        font-size: 0.7rem;
+    }
+}
+
+
+/* =========================================
+   14. Accessibility
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}

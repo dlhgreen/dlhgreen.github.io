@@ -1,6 +1,6 @@
 
 /*
- * Club Race Timer — service worker
+ * Time Trial Timer — service worker
  *
  * Caches the application files so the app can
  * be opened without an internet connection.
@@ -8,19 +8,33 @@
 
 "use strict";
 
-const CACHE_NAME = "club-race-timer-v2";
+const CACHE_NAME = "time-trial-timer-v1";
 
 const APP_FILES = [
     "./",
     "./index.html",
+    "./manifest.json",
     "./css/styles.css",
     "./js/app.js",
     "./js/import.js",
     "./js/race.js",
-    "./js/export.js"
+    "./js/export.js",
+
+    // App icons
+    "./icons/ClubLogoRed.png",
+    "./icons/apple-touch-icon.png",
+    "./icons/icon-192.png",
+    "./icons/icon-512.png"
 ];
 
-// Install: cache the application files.
+
+// --------------------------------------------------
+// Install
+// --------------------------------------------------
+
+/*
+ * Cache the application files.
+ */
 self.addEventListener("install", event => {
     event.waitUntil(
         caches.open(CACHE_NAME)
@@ -28,14 +42,24 @@ self.addEventListener("install", event => {
     );
 });
 
-// Activate: remove older application caches.
+
+// --------------------------------------------------
+// Activate
+// --------------------------------------------------
+
+/*
+ * Remove older caches belonging to this app.
+ */
 self.addEventListener("activate", event => {
     event.waitUntil(
         caches.keys().then(cacheNames =>
             Promise.all(
                 cacheNames
                     .filter(name =>
-                        name.startsWith("club-race-timer-") &&
+                        (
+                            name.startsWith("time-trial-timer-") ||
+                            name.startsWith("club-race-timer-")
+                        ) &&
                         name !== CACHE_NAME
                     )
                     .map(name => caches.delete(name))
@@ -44,7 +68,14 @@ self.addEventListener("activate", event => {
     );
 });
 
-// Fetch: use the cached files when offline.
+
+// --------------------------------------------------
+// Fetch
+// --------------------------------------------------
+
+/*
+ * Use cached files when offline.
+ */
 self.addEventListener("fetch", event => {
     if (event.request.method !== "GET") return;
 

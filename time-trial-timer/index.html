@@ -1,20 +1,43 @@
 
 <!doctype html>
 <html lang="en">
+
 <head>
     <meta charset="utf-8">
 
-    <!-- Keep the layout sized correctly on phones and iPads. -->
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Layout and iOS safe-area support -->
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1, viewport-fit=cover"
+    >
 
+    <!-- Browser and app colours -->
     <meta name="theme-color" content="#b1cbe2">
-    <meta name="description" content="An offline-friendly race timing tool for running clubs.">
+    <meta name="description" content="An offline-friendly timer for running time trials.">
 
-    <title>Club Race Timer</title>
+    <!-- iOS Home Screen app behaviour -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
-    <!-- Main application stylesheet. -->
+    <title>Time Trial Timer</title>
+
+    <!-- Main application stylesheet -->
     <link rel="stylesheet" href="css/styles.css">
+
+    <!-- App installation information -->
+    <link rel="manifest" href="manifest.json">
+
+    <!-- iPad and iPhone Home Screen icon -->
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+    <!-- Browser tab favicon -->
+    <link
+        rel="icon"
+        type="image/png"
+        href="icons/ClubLogoRed.png"
+    >
 </head>
+
 
 <body>
     <div class="app-shell">
@@ -35,7 +58,7 @@
             <div class="brand">
                 <img
                     class="brand-logo"
-                    src="ClubLogoRed.png"
+                    src="icons/ClubLogoRed.png"
                     alt=""
                 >
                 <div class="brand-name">

@@ -1,6 +1,6 @@
 
 /*
- * Club Race Timer
+ * Time Trial Timer
  * Consolidated stylesheet
  *
  * Light theme: club home colours
@@ -711,23 +711,28 @@ button:disabled {
     color: #ffffff;
 }
 
-/* Add space below the group cards, but only while they exist */
+/* Add space below group cards only while they exist */
+
 #group-controls:has(button) {
     margin-bottom: 24px;
 }
+
 
 /* =========================================
    11. Runner finish cards
    ========================================= */
 
-   /* Remove the top gap when Finished runners is the first section */
+/* Keep the first runner section aligned with the top
+   when no group cards remain. */
+
 #finish-controls > .runner-section:first-child {
     margin-top: 0;
 }
+
 .combined-runner-list {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 12px;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
     margin-top: 14px;
 }
 
@@ -736,11 +741,11 @@ button:disabled {
     flex-direction: column;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 7px;
 
     min-width: 0;
-    min-height: 125px;
-    padding: 14px;
+    min-height: 108px;
+    padding: 10px;
 
     border: 1px solid var(--border);
     border-radius: 12px;
@@ -760,7 +765,7 @@ button:disabled {
 }
 
 .runner-card .runner-finish-time {
-    font-size: 1rem;
+    font-size: 0.95rem;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
@@ -769,7 +774,7 @@ button:disabled {
 .runner-card .runner-name {
     width: 100%;
 
-    font-size: 1.35rem;
+    font-size: 1.2rem;
     font-weight: 500;
     line-height: 1.2;
     text-align: center;
@@ -778,7 +783,7 @@ button:disabled {
 
 .runner-status {
     color: var(--text-muted);
-    font-size: 0.75rem;
+    font-size: 0.7rem;
     font-weight: 400;
 }
 
@@ -887,18 +892,88 @@ button:disabled {
         padding: 8px 12px 16px;
     }
 
+    /* Three group cards per row on phones and tablets. */
+
     #group-controls {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
     }
 
+    /*
+     * Stack the contents of each group card.
+     * This keeps them readable in the narrower columns.
+     */
+
+    .group-control-card {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        grid-template-areas:
+            "heading"
+            "countdown"
+            "start"
+            "runners"
+            "status";
+
+        gap: 6px;
+        padding: 8px;
+    }
+
+    .group-heading-area {
+        text-align: left;
+    }
+
+    .group-name {
+        font-size: 0.75rem;
+    }
+
+    .group-countdown {
+        font-size: 1.15rem;
+    }
+
+    .group-control-card > .button {
+        width: 100%;
+        padding: 5px 4px;
+        font-size: 0.7rem;
+    }
+
+    .group-runner-names {
+        min-height: 0;
+        gap: 3px;
+        padding-left: 0;
+    }
+
+    .group-runner-name {
+        font-size: 0.7rem;
+        line-height: 1.25;
+    }
+
+    .group-status {
+        font-size: 0.65rem;
+    }
+
+    /* Three runner cards per row on phones and tablets. */
+
     .combined-runner-list {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 9px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
     }
 
     .runner-card {
-        min-height: 115px;
-        padding: 11px;
+        min-height: 100px;
+        padding: 8px;
+        gap: 6px;
+    }
+
+    .runner-card .runner-finish-time {
+        font-size: 0.85rem;
+    }
+
+    .runner-card .runner-name {
+        font-size: 1.1rem;
+    }
+
+    .runner-status {
+        font-size: 0.65rem;
     }
 }
 
@@ -920,12 +995,6 @@ button:disabled {
     .app-header #stop-reset {
         padding: 7px 8px;
         font-size: 0.7rem;
-    }
-}
-
-@media (max-width: 390px) {
-    #group-controls {
-        grid-template-columns: 1fr;
     }
 }
 
