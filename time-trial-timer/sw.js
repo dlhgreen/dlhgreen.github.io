@@ -8,7 +8,7 @@
 
 "use strict";
 
-const CACHE_NAME = "time-trial-timer-v1";
+const CACHE_NAME = "time-trial-timer-v2";
 
 const APP_FILES = [
     "./",
@@ -23,6 +23,7 @@ const APP_FILES = [
     // App icons
     "./icons/ClubLogoRed.png",
     "./icons/apple-touch-icon.png",
+    "./icons/favicon.png",
     "./icons/icon-192.png",
     "./icons/icon-512.png"
 ];
@@ -39,6 +40,7 @@ self.addEventListener("install", event => {
     event.waitUntil(
         caches.open(CACHE_NAME)
             .then(cache => cache.addAll(APP_FILES))
+            .then(() => self.skipWaiting())
     );
 });
 
@@ -64,7 +66,7 @@ self.addEventListener("activate", event => {
                     )
                     .map(name => caches.delete(name))
             )
-        )
+        ).then(() => self.clients.claim())
     );
 });
 
@@ -79,10 +81,14 @@ self.addEventListener("activate", event => {
 self.addEventListener("fetch", event => {
     if (event.request.method !== "GET") return;
 
+    const requestURL = new URL(event.request.url);
+
+    // Only handle requests from this app.
+    if (requestURL.origin !== self.location.origin) return;
+
     event.respondWith(
         caches.match(event.request).then(cachedResponse => {
-            return cachedResponse ||
-                fetch(event.request);
+            return cachedResponse || fetch(event.request);
         })
     );
 });

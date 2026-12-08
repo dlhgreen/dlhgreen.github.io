@@ -1,4 +1,3 @@
-
 /*
  * Club Race Timer
  * Group starts, countdowns, active runners and finished runners.
@@ -12,8 +11,8 @@
  * Actual group start order and runner finish order
  * are recorded separately from their timing values.
  *
- * Race state and the most recent results are saved
- * automatically in localStorage.
+ * Race state, undo history and the most recent results
+ * are saved automatically in localStorage.
  */
 
 "use strict";
@@ -34,6 +33,7 @@ const masterClockStatus = document.querySelector(
 );
 
 const stopResetButton = document.getElementById("stop-reset");
+const undoButton = document.getElementById("undo-action");
 
 let groupStates = [];
 let masterStartTime = null;
@@ -48,6 +48,10 @@ let previousResults = null;
 
 // True once at least one runner has finished in the current run.
 let resultCaptureStarted = false;
+
+// Recent race states that can be restored with the Undo button.
+let undoHistory = [];
+const MAX_UNDO_STEPS = 20;
 
 window.previousRaceResults = previousResults;
 
@@ -89,14 +93,42 @@ function formatCountdown(seconds) {
 
 
 /*
- * Create the display name used throughout the screen.
+ * Create a display name using the shortest surname prefix
+ * needed to distinguish runners with the same first name.
  */
 function getRunnerDisplayName(runner) {
-    if (runner.lastName) {
-        return `${runner.firstName} ${runner.lastName.charAt(0)}`;
+    if (!runner.lastName) {
+        return runner.firstName;
     }
 
-    return runner.firstName;
+    const sameFirstName = groupStates
+        .flatMap(group => group.runners)
+        .filter(other =>
+            other.firstName.toLowerCase() ===
+            runner.firstName.toLowerCase()
+        );
+
+    const surname = runner.lastName;
+    let prefixLength = 1;
+
+    while (prefixLength < surname.length) {
+        const prefix = surname
+            .slice(0, prefixLength)
+            .toLowerCase();
+
+        const matchingRunners = sameFirstName.filter(other =>
+            other.lastName &&
+            other.lastName.slice(0, prefixLength).toLowerCase() === prefix
+        );
+
+        if (matchingRunners.length === 1) {
+            break;
+        }
+
+        prefixLength++;
+    }
+
+    return `${runner.firstName} ${surname.slice(0, prefixLength)}`;
 }
 
 
@@ -119,12 +151,12 @@ function getTodayDate() {
 // --------------------------------------------------
 
 /*
- * Save the current race and previous results.
+ * Create a plain-data snapshot of the current race.
  *
  * DOM elements are deliberately excluded. They are
- * rebuilt when the app opens again.
+ * rebuilt whenever the race is restored.
  */
-function saveRaceState() {
+function createRaceSnapshot() {
     const savedGroups = groupStates.map(group => ({
         name: group.name,
         offset: group.offset,
@@ -143,7 +175,7 @@ function saveRaceState() {
         }))
     }));
 
-    const savedState = {
+    return {
         version: 1,
         activeRace: window.activeRace || [],
         groups: savedGroups,
@@ -152,6 +184,17 @@ function saveRaceState() {
         finishSequence,
         previousResults,
         resultCaptureStarted
+    };
+}
+
+
+/*
+ * Save the current race, undo history and previous results.
+ */
+function saveRaceState() {
+    const savedState = {
+        ...createRaceSnapshot(),
+        undoHistory
     };
 
     try {
@@ -162,6 +205,38 @@ function saveRaceState() {
     } catch (error) {
         console.error("Could not save race state:", error);
     }
+
+    updateUndoButton();
+}
+
+
+/*
+ * Save the state immediately before an action that can be undone.
+ */
+function recordUndoState() {
+    const snapshot = JSON.parse(
+        JSON.stringify(createRaceSnapshot())
+    );
+
+    undoHistory.push(snapshot);
+
+    if (undoHistory.length > MAX_UNDO_STEPS) {
+        undoHistory.shift();
+    }
+
+    updateUndoButton();
+}
+
+
+/*
+ * Enable Undo only when there is an earlier state to restore.
+ */
+function updateUndoButton() {
+    if (!undoButton) {
+        return;
+    }
+
+    undoButton.disabled = undoHistory.length === 0;
 }
 
 
@@ -200,6 +275,10 @@ function loadRaceState() {
  */
 function restoreRaceState(savedState) {
     window.activeRace = savedState.activeRace;
+
+    if (Array.isArray(savedState.undoHistory)) {
+        undoHistory = savedState.undoHistory;
+    }
 
     previousResults = savedState.previousResults || null;
     window.previousRaceResults = previousResults;
@@ -368,6 +447,9 @@ function buildRaceGroups() {
     resultCaptureStarted = false;
     finishSequence = 0;
 
+    // A new import starts a new undo history.
+    undoHistory = [];
+
     if (clockInterval !== null) {
         clearInterval(clockInterval);
         clockInterval = null;
@@ -518,7 +600,7 @@ function renderUpcomingGroups() {
 /*
  * Display active and finished runners in separate lists.
  *
- * Active runners are sorted by actual group start order.
+ * Active runners are sorted by first name, then last name.
  * Finished runners are sorted by finish-button press order.
  */
 function renderFinishList() {
@@ -544,23 +626,23 @@ function renderFinishList() {
     });
 
     // Sort active runners by first name, then last name.
-	activeRunners.sort((a, b) => {
-	    const firstNameOrder = a.runner.firstName.localeCompare(
-	        b.runner.firstName,
-	        undefined,
-	        { sensitivity: "base" }
-	    );
-	
-	    if (firstNameOrder !== 0) {
-	        return firstNameOrder;
-	    }
-	
-	    return a.runner.lastName.localeCompare(
-	        b.runner.lastName,
-	        undefined,
-	        { sensitivity: "base" }
-	    );
-	});
+    activeRunners.sort((a, b) => {
+        const firstNameOrder = a.runner.firstName.localeCompare(
+            b.runner.firstName,
+            undefined,
+            { sensitivity: "base" }
+        );
+
+        if (firstNameOrder !== 0) {
+            return firstNameOrder;
+        }
+
+        return a.runner.lastName.localeCompare(
+            b.runner.lastName,
+            undefined,
+            { sensitivity: "base" }
+        );
+    });
 
     finishedRunners.sort((a, b) => {
         const aOrder = a.runner.finishOrder ??
@@ -572,7 +654,7 @@ function renderFinishList() {
         return aOrder - bOrder;
     });
 
-    
+
     /*
      * Create a section with a heading and runner cards.
      */
@@ -643,12 +725,12 @@ function renderFinishList() {
         finishControls.appendChild(section);
     }
 
-// Only show Active runners while there are runners still to finish.
-if (activeRunners.length > 0 || finishedRunners.length === 0) {
-    createRunnerSection("Active runners", activeRunners, false);
-}
+    // Only show Active runners while there are runners still to finish.
+    if (activeRunners.length > 0 || finishedRunners.length === 0) {
+        createRunnerSection("Active runners", activeRunners, false);
+    }
 
-createRunnerSection("Finished runners", finishedRunners, true);
+    createRunnerSection("Finished runners", finishedRunners, true);
 }
 
 
@@ -663,6 +745,9 @@ function startGroup(group) {
     if (group.startedAt !== null) {
         return;
     }
+
+    // Save the state before starting the group.
+    recordUndoState();
 
     group.startedAt = Date.now();
 
@@ -700,6 +785,9 @@ function recordRunnerFinish(group, runner) {
     if (group.startedAt === null || runner.finishTime !== null) {
         return;
     }
+
+    // Save the state before recording the finish.
+    recordUndoState();
 
     runner.finishTime = Date.now() - group.startedAt;
 
@@ -869,6 +957,9 @@ function stopAndResetRace() {
         return;
     }
 
+    // Save the state before resetting the race.
+    recordUndoState();
+
     if (clockInterval !== null) {
         clearInterval(clockInterval);
         clockInterval = null;
@@ -911,6 +1002,32 @@ function stopAndResetRace() {
 
 
 // --------------------------------------------------
+// Undo
+// --------------------------------------------------
+
+/*
+ * Restore the state immediately before the most recent action.
+ */
+function undoLastAction() {
+    if (undoHistory.length === 0) {
+        return;
+    }
+
+    const previousState = undoHistory.pop();
+
+    if (clockInterval !== null) {
+        clearInterval(clockInterval);
+        clockInterval = null;
+    }
+
+    restoreRaceState(previousState);
+    saveRaceState();
+
+    document.dispatchEvent(new Event("race:updated"));
+}
+
+
+// --------------------------------------------------
 // Clear all race data
 // --------------------------------------------------
 
@@ -942,6 +1059,10 @@ document.addEventListener("race:imported", buildRaceGroups);
 
 stopResetButton.addEventListener("click", stopAndResetRace);
 
+if (undoButton) {
+    undoButton.addEventListener("click", undoLastAction);
+}
+
 
 // Restore the last saved race when the app opens.
 const savedRaceState = loadRaceState();
@@ -956,3 +1077,6 @@ if (savedRaceState && savedRaceState.activeRace.length > 0) {
     renderUpcomingGroups();
     renderFinishList();
 }
+
+// Set the correct initial state of the Undo button.
+updateUndoButton();
