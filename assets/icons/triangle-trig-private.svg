@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="380" viewBox="0 0 380 380">
+<path d="M 190,40 L 60.0961894323342,265 L 319.903810567666,265 Z M 190,80 L 94.7372055837117,245 L 285.262794416288,245 Z" fill="#02b2ec" fill-rule="evenodd"/>
+<path d="M 190,80 L 94.7372055837117,245 L 285.262794416288,245 Z M 190,120 L 129.378221735089,225 L 250.621778264911,225 Z" fill="#4d4d4d" fill-rule="evenodd"/>
+<circle cx="190" cy="190" r="30" fill="#02b2ec"/>
+<circle cx="190" cy="190" r="15" fill="#4d4d4d"/>
+</svg>
